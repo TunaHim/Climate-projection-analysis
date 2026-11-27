@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poster · Diagnosing a 20-year storm-resolving climate projection</title>
+<link rel="stylesheet" href="poster.css">
+<style>:root { --a1: #eb6834; --a1dark: #b9461b; --a1light: #f7b79c; --a2: #2a78d6; --tint: #fbe0d4; }
+.b { --c: #2a78d6; } .v { --c: #4a3aa7; } .gr { display:grid; grid-template-columns: 1fr 1fr; gap: 3mm; }</style>
+</head>
+<body>
+<header>
+  <div>
+    <p class="kind">Kilometre-scale climate · Destination Earth · HEALPix</p>
+    <h1>What Changes in a Storm-Resolving Climate Projection, 2020–2039?
+      <span>Ocean, atmosphere, clouds and rain in a 4–5 km coupled simulation, from hourly output to trends</span></h1>
+    <p class="byline"><b>Himansu Kesari Pradhan</b> · research software portfolio, 2025–2026 · tunahim.github.io/Climate-projection-analysis</p>
+  </div>
+  <div class="qr"><img src="figures/qr.svg" alt="QR code to the project website"><small>Website, notebooks<br>and code</small></div>
+</header>
+
+<div class="message">Between 2020–24 and 2035–39 the projection warms by <b>0.9 °C</b> at the surface while the stratosphere cools by about the same amount.
+Warming is strongest over the <b>Southern Ocean</b>, where marine heatwaves become persistent; the subpolar North Atlantic is the one region that cools.</div>
+
+<main>
+<div class="col">
+  <section>
+    <h2>Question</h2>
+    <p class="question">What does a 20-year kilometre-scale projection show for surface warming, the ocean mixed layer, marine heatwaves,
+      ENSO, the ITCZ and the vertical structure of the atmosphere, and can such output be analysed efficiently?</p>
+  </section>
+  <section>
+    <h2>Data and scale</h2>
+    <table class="t">
+      <tr><th>Simulation</th><td>Destination Earth coupled projection, TCo2559 atmosphere (about 4–5 km) with FESOM ocean, 2020–2039</td></tr>
+      <tr><th>Grid</th><td>HEALPix, 196,608 pixels at the analysis level (NSIDE 128); hourly and daily GRIB / NetCDF</td></tr>
+      <tr><th>Computing</th><td>DKRZ Levante; Dask with 4 workers × 12.5 GB; every derived field saved as compressed NetCDF</td></tr>
+    </table>
+    <img class="fig" src="figures/clouds.png" alt="Global cloud cover snapshot, 4 October 2024, 00 UTC" style="width:70%;margin:2mm auto 1mm">
+    <p class="cap">One hourly cloud-cover field (4 Oct 2024): fronts, cyclones and tropical convection resolved at km scale. Seven notebooks reduce such fields hourly → daily → monthly → 5-year means and trends.</p>
+  </section>
+  <section class="b">
+    <h2><small>Ocean · mixed layer</small>Where the ocean mixes deeper or shallower</h2>
+    <img class="fig" src="figures/mld_diff.png" alt="Change in mixed-layer depth 2035-39 minus 2020-24">
+    <p class="cap">Mixed-layer depth, 2035–39 minus 2020–24 (m; red deeper, blue shallower).</p>
+    <div class="find">The large changes sit in the deep-convection regions: the <b>Southern Ocean</b> and the <b>Labrador and Irminger seas</b>, where winter mixing reaches several hundred metres.</div>
+  </section>
+</div>
+
+<div class="col">
+  <section>
+    <h2><small>Atmosphere · surface</small>Where it warms</h2>
+    <img class="fig" src="figures/t2m_trend.png" alt="Map of 2 m temperature trend 2020-2039" style="width:90%;margin:1.5mm auto">
+    <p class="cap">2 m temperature trend, 2020–2039 (°C per year).</p>
+    <div class="callouts">
+      <div class="co"><b>+0.9 °C</b><strong>global surface</strong><span>2035–39 minus 2020–24</span></div>
+      <div class="co"><b>+0.9 / −0.9</b><strong>troposphere / stratosphere</strong><span>mass-weighted change, °C</span></div>
+      <div class="co"><b>0.44 °C/yr</b><strong>largest local trend</strong><span>Weddell Sea sector of the Southern Ocean</span></div>
+    </div>
+  </section>
+  <section>
+    <h2><small>Ocean · surface</small>Sea surface warming and marine heatwaves</h2>
+    <div class="gr">
+      <img class="fig" src="figures/sst_sig.png" alt="Statistically significant SST trends 2020-2039">
+      <img class="fig" src="figures/mhw.png" alt="Marine heatwave days per year 2035-39 relative to a 2020-24 threshold">
+    </div>
+    <p class="cap">Left: SST trend 2020–2039 (°C per year), stippled where p &lt; 0.05. Right: marine-heatwave days per year in 2035–39
+      (events of 5 days or more above the 2020–24 threshold).</p>
+    <div class="find">Warming is significant over most of the tropics and the Southern Ocean; a significant <b>cooling patch south of Greenland</b>
+      resembles the observed North Atlantic "warming hole". Parts of the Southern Ocean spend <b>more than 120 days a year</b> in heatwave conditions.</div>
+  </section>
+</div>
+
+<div class="col">
+  <section class="v">
+    <h2><small>Atmosphere · vertical</small>Troposphere warms, stratosphere cools</h2>
+    <div class="gr">
+      <img class="fig" src="figures/temp_xsec.png" alt="Zonal-mean temperature difference 2035-39 minus 2020-24 by pressure and latitude">
+      <img class="fig" src="figures/u_xsec.png" alt="Zonal-mean zonal wind difference 2035-39 minus 2020-24">
+    </div>
+    <p class="cap">Zonal-mean change, 2035–39 minus 2020–24: temperature (left) and zonal wind (right), pressure against latitude.</p>
+    <div class="find">The classic greenhouse fingerprint: <b>tropospheric warming</b> with <b>stratospheric cooling</b>. Zonal-wind changes are small
+      except in the equatorial upper stratosphere, where the semi-annual and quasi-biennial oscillations dominate a 5-year mean.</div>
+  </section>
+  <section>
+    <h2><small>Tropics</small>ENSO and the rain belt</h2>
+    <img class="fig" src="figures/oni.png" alt="Oceanic Nino Index of the projection 2020-2039">
+    <p class="cap">Oceanic Niño Index of the projection (3-month running mean, NOAA convention, model data).</p>
+    <div class="find">The model produces a sequence of El Niño and La Niña events, including a strong El Niño (ONI above 3 °C) in the late 2030s. The ITCZ moves by only
+      <b>a few tenths of a degree</b> (−0.1° to +0.3° depending on the metric): no clear shift in 15 years.</div>
+  </section>
+  <section class="take">
+    <h2>Take-home</h2>
+    <ol>
+      <li>The projection shows a clear <b>forced warming pattern</b>, with the Southern Ocean and deep-convection regions changing most.</li>
+      <li>A <b>chunked, stepwise reduction</b> makes hourly kilometre-scale output manageable on one HPC allocation.</li>
+    </ol>
+  </section>
+  <section style="--c:#7a8396">
+    <h2 style="font-size:16pt">Limitations</h2>
+    <p class="small">One 20-year run and no control simulation, so forced change cannot be separated from model drift; the very fast
+      Southern Ocean warming should be checked for drift. Heatwave days use an early-period threshold, so they include the mean warming.</p>
+  </section>
+</div>
+</main>
+
+<footer>
+  <span>Simulation: Destination Earth Climate DT (ECMWF, AWI, DKRZ); analysis only · Tools: xarray, Dask, healpy, cfgrib, scikit-image, cartopy, cmocean</span>
+  <span>Figures from the executed notebooks in the repository</span>
+</footer>
+</body>
+</html>
